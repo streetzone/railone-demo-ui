@@ -27,11 +27,17 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
-      - name: Generate Android project files (v2 embedding)
+      - name: Generate Android project files & fix Kotlin version
         run: |
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
           flutter create . --platforms android --project-name railone_demo_ui
           cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          if [ -f android/settings.gradle ]; then
+            sed -i -E 's/(id "org\.jetbrains\.kotlin\.android" version ")[^"]+/\11.9.24/' android/settings.gradle
+          fi
+          if [ -f android/build.gradle ]; then
+            sed -i -E "s/(ext\.kotlin_version = ')[^']+/\11.9.24/" android/build.gradle
+          fi
 
       - name: Install Dependencies
         run: flutter pub get
