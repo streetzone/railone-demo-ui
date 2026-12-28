@@ -3,7 +3,7 @@ name: Build & Release Flutter APK
 on:
   push:
     tags:
-      - 'v*' # যেমন: git tag v1.0.1 && git push origin v1.0.1
+      - 'v*'
 
 jobs:
   build:
@@ -26,6 +26,12 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+
+      - name: Generate Android project files (v2 embedding)
+        run: |
+          cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
+          flutter create . --platforms android --project-name railone_demo_ui
+          cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
 
       - name: Install Dependencies
         run: flutter pub get
